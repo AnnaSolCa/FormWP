@@ -107,6 +107,18 @@ if ( ! function_exists( 'twentytwentyfive_post_format_setup' ) ) :
 		';
 	}
 	add_shortcode("acudit", "shortcode_acudit");
+
+	function afegir_missagte_admin()
+	{
+		echo "Benvingut/da al panell d'administració";
+	}
+	add_action('admin_notices', 'afegir_missagte_admin');
+	function modificar_longitud_extracte()
+	{
+		return 25;
+	}
+
+	add_filter('excerpt_length','modificar_longitud_extracte');
 endif;
 add_action( 'after_setup_theme', 'twentytwentyfive_post_format_setup' );
 
